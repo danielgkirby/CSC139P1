@@ -2,6 +2,17 @@
 
 A C systems programming project that follows child processes from `fork()` through `exec`, zombie observation, and reaping with `waitpid()`. The parent deliberately leaves each exited worker unreaped long enough to confirm its state through Linux `/proc`.
 
+## My implementation and provided scaffolding
+
+This is an operating systems course project by Daniel Kirby. The course instructor provided the project specification and starter material; I do not claim the complete scaffold as my own code.
+
+| Provided course material | My implementation and later improvements |
+| --- | --- |
+| Argument handling (`print_usage`, `parse_child_count`), constants, the child-record outline, and the lifecycle TODO outline in the starter parent. | The parent’s process lifecycle: child creation and worker execution, PID tracking, Linux `/proc` observation, exit-status checks, reporting, and cleanup. |
+| Companion worker and original build scaffold. | Later README documentation, build/test integration, Python lifecycle checks, and interrupted-`waitpid` regression verification. |
+
+The original parent labels its argument-handling code as provided. The worker and supporting build structure are retained so the project can be built and run; they are not presented as my original design. Later changes can be inspected in the repository history.
+
 ## Requirements
 
 - **Linux with `/proc` mounted**, including Ubuntu on WSL2 or a Linux virtual machine.
